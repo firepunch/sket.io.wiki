@@ -6,8 +6,8 @@
 - 플랫폼 : WEB
 - Ubuntu 16.04 LTS 환경에서 서버 구동
 - Back-end: Tomcat, JSP
-- Front-end: HTML5, CSS, JS
-        
+- Front-end: HTML5, CSS3, JS(React.js)
+
 #### 주요 기능
 1. 게임 규칙
     1. 게임 시작 후 랜덤으로 문제 출제자 선정
