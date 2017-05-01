@@ -4,7 +4,7 @@
 
 #### 시스템 환경
 - 플랫폼 : WEB
-- Ubuntu 16.04 LTS 환경에서 서버 구동
+- Window 환경
 - Back-end: Tomcat, JSP
 - Front-end: HTML5, CSS, JS
 - Java version : version 8 update 121 (build 1.8.0_121)
