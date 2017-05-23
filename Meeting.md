@@ -60,3 +60,15 @@
 : 연결 되어있지만 방 안에 있을 때 새로고침하면 나갈 수 있게 설정  
 
 - User와 Player  
+1. Player  
+: 유저가 웹소켓에 연결 했을 때 게임플레이를 위해 생성(대기실에서부터 생성되어있음)  
+: id, sessionID, isMaster, isGuest에 대한 정보가 들어감  
+isGuest가 true이면 DB update  
+
+2. User
+: 유저가 로그인을 성공하여 세션을 서버에 저장할 때 필요한 객체  
+: 사용자의 ID(fb, google 일 때는 거기서 생성된 ID / 게스트는 100부터), nick, level, totalexp, curexp  
+: 사용방법 ex) session.setAttribute("user", new User(...));  
+
+- 레벨 경험치  
+: 등비수열을 사용한 계산식을 이용하여 각 레벨마다의 필요한 총 경험치를 클라에 같이 보내준다.
