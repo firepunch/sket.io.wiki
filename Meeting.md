@@ -62,7 +62,7 @@
 - User와 Player  
 1. Player  
 : 유저가 웹소켓에 연결 했을 때 게임플레이를 위해 생성(대기실에서부터 생성되어있음)  
-: id, sessionID, isMaster, isGuest에 대한 정보가 들어감  
+: id, sessionID, isMaster, isGuest, isExaminer에 대한 정보가 들어감  
 isGuest가 true이면 DB update  
 
 2. User
