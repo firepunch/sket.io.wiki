@@ -38,4 +38,18 @@
 : 클라에서 한 문제씩 서버에 요청해야 함
 
 ==> 퀴즈의 카테코리 컬럼은 존재하지만 아직 주요한 용도는 없음  
-==> 문제를 한 개씩 랜덤으로 조회하기 때문에 중복 가능성 있음
+==> 문제를 한 개씩 랜덤으로 조회하기 때문에 중복 가능성 있음  
+
+
+### 170523
+- json형식의 [websocket-protocol](https://github.com/firepunch/sket.io/blob/master/docs/websocket-protocol.md) 업데이트
+- User와 Player  
+: User는 회원, Player는 게임 중인 사람으로 생각하고 두 개의 클래스를 만들었다. 하지만 구분 할 필요가 없어보여 User를 삭제하고 Player를 사용한다.  
+: Player객체에는 기존에 id, roomMaster, isGuest, session이 있다. 아래와 같이 바뀐다.  
+---
+id -> google,fb은 각각의 id / guest는 100부터 카운트  
+roomMaster -> 방장인지 아닌지  
+session은 session의 id  
+isGuest -> 게스트 아이디인지 아닌지, 게스트라면 경험치를 DB에 저장하지 않음  
+totalExp, curExp, level
+---
