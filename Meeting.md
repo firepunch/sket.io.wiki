@@ -43,13 +43,20 @@
 
 ### 170523
 - json형식의 [websocket-protocol](https://github.com/firepunch/sket.io/blob/master/docs/websocket-protocol.md) 업데이트
+
+- 로그인  
+1. DB에 접속한 사람의 세션 id 저장 여부를 확인한다.
+2. 없다면  
+2-1. 세션 생성 후, Player객체 생성
+2-2. DB에 insert
+3. 있다면  
+3-1. Player객체에 저장된 정보 getAttribute  
+
+- 세션 만료 시간  
+: 따로 명시하지는 않고, 창을 닫거나 로그아웃할 때 세션을 삭제함  
+- 세션 종료 전 DB에서도 삭제할 수 있는 방법은?  
+: 웹 소켓이 끊길 때, onclose 실행 
+- 대기실에 있을 때의 웹 소켓  
+: 연결 되어있지만 방 안에 있을 때 새로고침하면 나갈 수 있게 설정  
+
 - User와 Player  
-: User는 회원, Player는 게임 중인 사람으로 생각하고 두 개의 클래스를 만들었다. 하지만 구분 할 필요가 없어보여 User를 삭제하고 Player를 사용한다.  
-: Player객체에는 기존에 id, roomMaster, isGuest, session이 있다. 아래와 같이 바뀐다.  
----
-id -> google,fb은 각각의 id / guest는 100부터 카운트  
-roomMaster -> 방장인지 아닌지  
-session은 session의 id  
-isGuest -> 게스트 아이디인지 아닌지, 게스트라면 경험치를 DB에 저장하지 않음  
-totalExp, curExp, level
----
