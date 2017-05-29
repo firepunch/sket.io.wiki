@@ -42,33 +42,42 @@
 
 
 ### 170523
-- json형식의 [websocket-protocol](https://github.com/firepunch/sket.io/blob/master/docs/websocket-protocol.md) 업데이트
+**로그인 관련**  
 
-- 로그인  
 1. DB에 접속한 사람의 세션 id 저장 여부를 확인한다.
 2. 없다면  
 2-1. 세션 생성 후, Player객체 생성
 2-2. DB에 insert
 3. 있다면  
 3-1. Player객체에 저장된 정보 getAttribute  
-
-- 세션 만료 시간  
-: 따로 명시하지는 않고, 창을 닫거나 로그아웃할 때 세션을 삭제함  
-- 세션 종료 전 DB에서도 삭제할 수 있는 방법은?  
-: 웹 소켓이 끊길 때, onclose 실행 
-- 대기실에 있을 때의 웹 소켓  
-: 연결 되어있지만 방 안에 있을 때 새로고침하면 나갈 수 있게 설정  
-
-- User와 Player  
-1. Player  
-: 유저가 웹소켓에 연결 했을 때 게임플레이를 위해 생성(대기실에서부터 생성되어있음)  
-: id, sessionID, isMaster, isGuest, isExaminer, isReady, score에 대한 정보가 들어감  
+4. User와 Player  
+4-1. Player  
+유저가 웹소켓에 연결 했을 때 게임플레이를 위해 생성(대기실에서부터 생성되어있음)  
+id, sessionID, isMaster, isGuest, isExaminer, isReady, score에 대한 정보가 들어감  
 isGuest가 true이면 DB update  
+4-2. User  
+유저가 로그인을 성공하여 세션을 서버에 저장할 때 필요한 객체  
+사용자의 ID(fb, google 일 때는 거기서 생성된 ID / 게스트는 100부터), nick, level, totalexp, curexp  
+사용방법 ex) session.setAttribute("user", new User(...));  
 
-2. User
-: 유저가 로그인을 성공하여 세션을 서버에 저장할 때 필요한 객체  
-: 사용자의 ID(fb, google 일 때는 거기서 생성된 ID / 게스트는 100부터), nick, level, totalexp, curexp  
-: 사용방법 ex) session.setAttribute("user", new User(...));  
+- json형식의 [websocket-protocol](https://github.com/firepunch/sket.io/blob/master/docs/websocket-protocol.md) 업데이트
+- 세션 만료 시간 : 따로 명시하지는 않고, 창을 닫거나 로그아웃할 때 세션을 삭제함  
+- 세션 종료 전 DB에서도 삭제할 수 있는 방법은? : 웹 소켓이 끊길 때, onclose 실행 
+- 대기실에 있을 때의 웹 소켓 : 연결 되어있지만 방 안에 있을 때 새로고침하면 나갈 수 있게 설정  
+- 레벨 경험치 : 등비수열을 사용한 계산식을 이용하여 각 레벨마다의 필요한 총 경험치를 클라에 같이 보내준다.  
 
-- 레벨 경험치  
-: 등비수열을 사용한 계산식을 이용하여 각 레벨마다의 필요한 총 경험치를 클라에 같이 보내준다.
+
+### 170525~29  
+- 세션
+  - redirect 
+    - 클라이언트가 새로 페이지를 요청한 것처럼 페이지를 이동한다. resp,req가 유지되지 않는다. `forward(req,resp)`를 사용하여 해결 할 수 있는 것으로 안다.
+  - fb, google oauth 로그인  
+    - 기존에 페이지는 새로고침을 해도 세션이 바뀌지 않지만 이것은 세션이 매번 바귄다. Oauth 인증 방식을 이용해 로그인을 할 때 fb, google에서 보안문제와 관련하여 매번 세션을 재생성하기 때문이다. `SessionList`로 방문의 여부를 확인했었는데 이 방법을 사용하지 못한다. 이 문제에 대해 골머리를 썩고 있었는데 다른 친구와의 얘기를 통하여 문제점을 찾아냈다.
+
+- 문제점
+  1. 원페이지  
+      - 세션은 일정 시간동안 같은 사용자(브라우저)로 부터 들어오는 일련의 요구를 하나의 상태로 유지하기 위해서 사용한다. 하지만 현재 개발중인 웹은 원(one)페이지다. 즉, 페이지를 이동할 일이 없다. (Oauth인증 로그인 한 세션이 전달되지 않는 문제도 있었음)  
+      => 근본적으로 세션이 필요없다는 판단을 했다.  
+ 
+- 결론  
+HttpSession대신 websocket session으로 해결
